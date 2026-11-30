@@ -64,6 +64,7 @@ All inputs are optional.
 | `go-private` | string | `github.com/containdk,github.com/neticdk,github.com/neticdk-k8s` | Value of `GOPRIVATE`. |
 | `workdir` | string | `.` | Project directory relative to the repository root. |
 | `run-tests` | boolean | `true` | Run the tests job. Set to `false` when the caller runs its own tests. Benchmarks, the release test, the coverage artifact and the coverage report all belong to that job and are skipped with it. |
+| `run-golangci-lint` | boolean | `true` | Run the golangci-lint job. Set to `false` to skip linting, for example when a pull request changes no Go code. A skipped job still satisfies a required status check. |
 | `run-benchmarks` | boolean | `false` | Run Go benchmarks after tests. |
 | `run-release-test` | boolean | `false` | Validate GoReleaser configuration in `workdir`. |
 | `run-govulncheck` | boolean | `true` | Run govulncheck. |

@@ -35,6 +35,11 @@ on:
         required: false
         default: true
         type: boolean
+      run-golangci-lint:
+        description: "Run the golangci-lint job"
+        required: false
+        default: true
+        type: boolean
       run-benchmarks:
         description: "Run benchmarks"
         required: false
@@ -164,6 +169,7 @@ jobs:
 
   golangci-lint:
     name: Golangci-lint
+    if: inputs.run-golangci-lint
     runs-on: ${{ inputs.runs-on }}
     env:
       GOPRIVATE: "${{ inputs.go-private }}"
