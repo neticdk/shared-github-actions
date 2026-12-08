@@ -281,7 +281,9 @@ are nonempty. Public projects can omit these secrets. Set `go-private: ''` if
 the default private module prefixes do not apply to your project.
 
 The CI example grants `contents: read`, `actions: read`, and
-`pull-requests: write` to allow the optional coverage report job. The release
+`pull-requests: write` to allow the optional coverage report job. Only that job
+receives them. The other CI jobs run with `contents: read`, and their checkouts
+do not keep the token. The release
 example grants `contents: write` for GitHub releases, `packages: write` for
 GHCR publishing, and `id-token: write` and `attestations: write` for signing
 the build provenance. Only the provenance jobs receive `id-token: write`. CD uses the automatic `GITHUB_TOKEN` for these operations;
