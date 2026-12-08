@@ -251,8 +251,29 @@ jobs:
           gh-username: ${{ env.GH_USERNAME }}
           gh-token: ${{ env.GH_TOKEN }}
 
+      # gosec is built with the caller's Go toolchain, so it type-checks code
+      # for that Go version. Building it takes minutes; the binary is cached
+      # per gosec version, Go version and runner.
+      - name: Locate gosec
+        id: gosec
+        run: |
+          set -euo pipefail
+          echo "dir=$RUNNER_TEMP/gosec" >> "$GITHUB_OUTPUT"
+          echo "go-version=$(go env GOVERSION)" >> "$GITHUB_OUTPUT"
+          echo "$RUNNER_TEMP/gosec" >> "$GITHUB_PATH"
+
+      - name: Cache gosec
+        id: gosec-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.gosec.outputs.dir }}
+          key: gosec-v2.30.0-${{ steps.gosec.outputs.go-version }}-${{ runner.os }}-${{ runner.arch }}
+
       - name: Install gosec
+        if: steps.gosec-cache.outputs.cache-hit != 'true'
         working-directory: ${{ inputs.workdir }}
+        env:
+          GOBIN: ${{ steps.gosec.outputs.dir }}
         run: go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
 
       - name: Run Gosec Security Scanner
